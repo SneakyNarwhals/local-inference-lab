@@ -1,5 +1,7 @@
 # Contributing a comparison
 
+By submitting a contribution, you agree to license it under the [terms for that material](LICENSING.md). Code and launch profiles use MIT. Documentation and benchmark datasets use CC BY 4.0. Please identify any third-party material and its terms before submitting.
+
 Open an issue with a short result and the run table below, or submit a pull request with a Markdown report and a small CSV. Include regressions, failed runs and changes that affected outputs. Please use public or synthetic inputs.
 
 ## What to include

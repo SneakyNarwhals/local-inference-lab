@@ -6,6 +6,8 @@ SneakyNarwhals documents inference engine optimizations, benchmarks, tradeoffs a
 
 [Testing methods](METHODS.md) · [Launch guide](profiles/README.md) · [Speed and parity](qwen4-parity.md) · [SSD research](ssd/appendix.md) · [Contribute results](CONTRIBUTING.md)
 
+**Licensing** · [MIT](LICENSE) covers code and launch profiles. [CC BY 4.0](LICENSES/CC-BY-4.0.txt) covers documentation and benchmark datasets. Both permit commercial reuse. See the [scope and attribution guide](LICENSING.md).
+
 ## Start here
 
 | If you're trying to… | Start with | Watch for |
