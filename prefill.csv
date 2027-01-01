@@ -1,0 +1,12 @@
+prompt_tokens,staging,draft_microbatch,early_callback,prefill_tok_s
+16384,off,128,no,314.27
+16384,off,256,no,325.59
+16384,off,320,no,327.29
+16384,off,512,no,334.21
+16384,same_stream,128,no,327.57
+16384,separate_stream,128,no,328.09
+16384,same_stream,256,no,338.07
+16384,same_stream,256,yes,345.11
+65536,off,128,no,312.65
+65536,same_stream,256,no,341.67
+65536,same_stream,256,yes,341.33

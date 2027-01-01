@@ -1,0 +1,5 @@
+prompt_tokens,draft_length,greedy_tok_s,sampled_tok_s,sampled_accepted,sampled_proposed
+16384,1,19.94,17.38,207,303
+16384,2,18.52,14.57,256,507
+16384,3,15.94,15.07,285,675
+16384,4,12.62,12.39,289,885

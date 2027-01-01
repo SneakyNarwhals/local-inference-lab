@@ -1,0 +1,5 @@
+model,case,input,generated,cached,prompt_ms,generation_ms
+Qwen4,staging,5155,96,0,13326.139,5162.938
+Qwen4,mtp1,552,64,0,2793.423,2048.854
+Glimmer,control,7541,128,0,25870.723,41701.722
+Glimmer,ffn,5080,192,0,25515.087,23922.603
