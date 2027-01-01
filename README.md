@@ -4,6 +4,32 @@
 
 SneakyNarwhals documents inference engine optimizations, benchmarks, tradeoffs and failures on consumer hardware. These five studies used a laptop with a Ryzen 5 6600H, about 29 GiB of usable RAM and an NVIDIA RTX 3050 Laptop GPU with 4 GiB of VRAM.
 
+[Testing methods](METHODS.md) · [Launch guide](profiles/README.md) · [Speed and parity](qwen4-parity.md) · [SSD research](ssd/appendix.md) · [Contribute results](CONTRIBUTING.md)
+
+## Start here
+
+| If you're trying to… | Start with | Watch for |
+|---|---|---|
+| Fit a dense model into limited VRAM | [Glimmer 30B](01-glimmer.md) | More GPU work can leave too little memory for the next request. |
+| Keep a mixture-of-experts model responsive at long context | [Qwen4](02-qwen4.md) | Count the cache cells that trigger transfers, including padding. |
+| Choose a speculative draft length | [One to four draft tokens](03-mtp.md) | Higher accepted counts can accompany lower throughput. |
+| Compare inference engines fairly | [llama.cpp and Strata](04-engines.md) | A warm process and a reused prompt are different conditions. |
+| Serve a model larger than system RAM | [397B expert streaming](ssd/README.md) | Separate time spent waiting for reads from total bytes fetched. |
+
+### Check the published data on any machine
+
+With Git and Node.js 22 or newer, the following commands download this repository and run the offline checks. The two optional previews use Python 3.11 or newer. They print the command lines without starting a server.
+
+```sh
+git clone https://github.com/SneakyNarwhals/local-inference-lab.git
+cd local-inference-lab
+node check.mjs
+python3 profiles/launch.py qwen4
+python3 profiles/launch.py glimmer
+```
+
+No GPU, model weights or additional packages are required for those checks. To run inference, read the [custom runtime requirements](profiles/README.md) first. The repository includes measurements, launch configurations and validation tools. It does not distribute the modified engines.
+
 ## Laptop profiles and research appendix
 
 | Start here | What's included |
@@ -18,6 +44,8 @@ SneakyNarwhals documents inference engine optimizations, benchmarks, tradeoffs a
 **[397B from SSD](ssd/README.md)** · We reached **1.94 tok/s** across two short runs with approximate expert routing. With standard routing, direct scatter reads raised median generation speed **26.4%** while reading the same 2,072 MiB per token.
 
 **[Qwen4 speed and parity](qwen4-parity.md)** · Our fastest individual runs reached **386.83 tok/s prefill** and **30.75 tok/s decode**. In a separate 4K test, the optimized standard model reached **245.22 prefill and 19.33 decode** with 128/128 generated token IDs and all 2,560 reported top-20 entries matching the control.
+
+**[Glimmer at 200,000 tokens](01-glimmer.md)** · A single long request completed at **196.15 tok/s prefill and 5.177 tok/s decode** with a minimum sampled 559 MiB of free VRAM. Its 128 output IDs matched the archived control. We lack probability records for that control.
 
 ## What slowed inference down?
 
@@ -74,4 +102,10 @@ The first four studies include 56 run records and four peak measurements. The [S
 
 The archive contains measurements and methods. It omits raw prompts, responses, model weights, build patches and private configuration. The arithmetic can be checked independently. Recreating the original workloads exactly requires additional materials.
 
-[How to contribute a matched draft comparison](CONTRIBUTING.md)
+## Where another machine would help
+
+1. **Long-context speculation.** Does one draft token still beat two on a different CPU and GPU at 65,536 input tokens? The [paired procedure](CONTRIBUTING.md) keeps rollback state compatible.
+2. **Sustained laptop performance.** Repeat the same prompt with a warm process, verify prefix reuse is disabled, and record clocks and throughput across consecutive runs.
+3. **SSD read-ahead.** Can a predictor reduce exposed wait without flooding the drive with unnecessary requests? Our [prediction study](ssd/appendix.md) separates a perfect-information estimate from actual guesses.
+
+We welcome regressions, failed reproductions and matching results. [Report a comparison](CONTRIBUTING.md) with the exact build, resource limits and an independent correctness check.

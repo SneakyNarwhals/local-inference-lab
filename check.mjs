@@ -93,7 +93,7 @@ for (const r of parity) {
     for (const k of ['prefill', 'decode']) assert.ok(appendix.includes(Number(r[k]).toFixed(2)))
   }
 }
-for (const [prefix, page] of [['', appendix], ['ssd/', read('ssd/README.md')],
+for (const [prefix, page] of [['', appendix], ['', read('METHODS.md')], ['', read('CONTRIBUTING.md')], ['ssd/', read('ssd/README.md')],
     ['ssd/', read('ssd/appendix.md')], ['profiles/', read('profiles/README.md')]]) {
   for (const [, path] of page.matchAll(/\]\(([^)]+)\)/g)) read(prefix + path)
 }
