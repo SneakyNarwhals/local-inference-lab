@@ -8,6 +8,24 @@ SneakyNarwhals documents inference engine optimizations, benchmarks, tradeoffs a
 
 **[Qwen4 speed and parity](qwen4-parity.md)** · Our fastest individual runs reached **386.83 tok/s prefill** and **30.75 tok/s decode**. In a separate 4K test, the optimized standard model reached **245.22 prefill and 19.33 decode** with 128/128 generated token IDs and all 2,560 reported top-20 entries matching the control.
 
+## What slowed inference down?
+
+These firsthand llama.cpp reports describe problems we also investigated. The measurements below come from our laptop. The reporters used different models, hardware or backends, and we haven't tested our changes on their machines.
+
+| Reported symptom | What we changed | What to measure |
+|---|---|---|
+| [Prompt processing slows when weights exceed VRAM][offload] | On [Glimmer 30B](01-glimmer.md), we scheduled weight uploads ahead of use, reduced draft feature transfers and split part of the projection work across CPU and GPU. The combined build raised 4K prefill **11.63%** and decode **17.48%**. | Record both phases and minimum free VRAM. Our lowest sample fell from 1,157 to 859 MiB. The test measured the changes together. |
+| [Generation slows as context fills][context] | On [Qwen4](02-qwen4.md), we activated selective Q8 cache transfers on six layers at 32,768 padded cells instead of 65,536. At 32K, decode rose **9.03%** with [matching output and top-20 probabilities](qwen4-parity.md). | Log occupied tokens, padded cells and transfer counts. Our control performed zero packed transfers and each candidate run performed 828. Longer contexts need their own comparisons. |
+| [High draft acceptance still leaves decoding slower][speculation] | We [shortened Qwen4's draft horizon](03-mtp.md) from two tokens to one. Sampled throughput rose from **14.57 to 17.38 tok/s** with the same continuation. | Time completed output and count proposals. The reporter compared a separate draft model against plain decoding. Our comparison used two enabled MTP settings. |
+| [Reading experts from disk stalls a model larger than RAM][disk] | We [packed expert weights and read directly into their destination buffers](ssd/README.md). With standard routing and the same pack, scatter reads raised median decode **26.4%** at unchanged read volume. | Measure exposed I/O wait per token. It fell from 657 to 382 ms. The report concerned prompt processing. Our reader comparison measured generation. |
+
+For a first comparison, hold the weights and input fixed, record prompt reuse, and repeat in reverse order. In our [two-engine test](04-engines.md), warming the processes reversed the 512-token prefill ranking.
+
+[offload]: https://github.com/ggml-org/llama.cpp/discussions/15211
+[context]: https://github.com/ggml-org/llama.cpp/issues/28734
+[speculation]: https://github.com/ggml-org/llama.cpp/issues/25908
+[disk]: https://github.com/ggml-org/llama.cpp/issues/29130
+
 ## Best recorded speeds
 
 The fastest prompt and fastest generation came from different runs. Each row shows one complete measurement with **zero cached prompt tokens**. Bold marks the highest rate for that model among the archived runs we checked.
