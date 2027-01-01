@@ -93,8 +93,31 @@ for (const r of parity) {
     for (const k of ['prefill', 'decode']) assert.ok(appendix.includes(Number(r[k]).toFixed(2)))
   }
 }
-for (const [prefix, page] of [['', appendix], ['ssd/', read('ssd/README.md')]]) {
+for (const [prefix, page] of [['', appendix], ['ssd/', read('ssd/README.md')],
+    ['ssd/', read('ssd/appendix.md')], ['profiles/', read('profiles/README.md')]]) {
   for (const [, path] of page.matchAll(/\]\(([^)]+)\)/g)) read(prefix + path)
 }
 await import('./ssd/check.mjs')
-console.log('All five studies passed arithmetic and link checks.')
+const bandwidth = load('ssd/bandwidth.csv', 8)
+const peakMiB = Math.max(...bandwidth.map(r => +r.mib_per_s))
+const notes = read('ssd/appendix.md')
+for (const [raw, expected] of [[peakMiB * 2 ** 20 / 1e9, '4.88'], [5.141 / 1.094, '4.70'],
+  [406.01 * 2.644 * 2 ** 20 / 1e9, '1.13'], [peakMiB / 2072.47, '2.25'],
+  [peakMiB / 406.01, '11.47'], [1000 / (232 + 39), '3.69']]) {
+  assert.equal(raw.toFixed(2), expected)
+  assert.ok(notes.includes(expected))
+}
+const [tides, sky, probe, held] = load('ssd/prediction.csv', 4)
+assert.equal((100 * tides.ready_by_deadline / tides.cold_reads).toFixed(1), '89.8')
+assert.equal((100 * sky.ready_by_deadline / sky.cold_reads).toFixed(1), '93.7')
+assert.equal((100 * probe.useful / probe.guesses).toFixed(1), '29.7')
+assert.equal((100 * probe.useful / probe.cold_reads).toFixed(1), '47.4')
+assert.equal(probe.guesses - probe.useful, 5136)
+assert.equal((100 * held.useful / held.cold_reads).toFixed(1), '21.3')
+for (const [name, capacity] of [['qwen4', '131072'], ['glimmer', '262144']]) {
+  const p = JSON.parse(read('profiles/' + name + '.json'))
+  assert.equal(p.args[p.args.indexOf('--host') + 1], '127.0.0.1')
+  assert.equal(p.args[p.args.indexOf(name === 'qwen4' ? '--ctx-size' : '-c') + 1], capacity)
+  assert.ok(Object.values(p.sha256).every(h => /^[a-f0-9]{64}$/.test(h)))
+}
+console.log('Five studies, SSD appendix and profile settings checked.')

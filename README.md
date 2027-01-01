@@ -4,6 +4,17 @@
 
 SneakyNarwhals documents inference engine optimizations, benchmarks, tradeoffs and failures on consumer hardware. These five studies used a laptop with a Ryzen 5 6600H, about 29 GiB of usable RAM and an NVIDIA RTX 3050 Laptop GPU with 4 GiB of VRAM.
 
+## Laptop profiles and research appendix
+
+| Start here | What's included |
+|---|---|
+| [Qwen4 35B A3B profile](profiles/qwen4.json) | 131,072 context, CPU experts, 16 GPU layers, Q8 KV and one-token MTP |
+| [Glimmer 30B profile](profiles/glimmer.json) | 262,144 context, four GPU target layers, mixed KV precision and a DFlash2 draft |
+| [Preview and verify the profiles](profiles/README.md) | Exact server flags, environment overrides, library ordering and a Python launcher. Both profiles require custom binaries, which are excluded. |
+| [SSD paging appendix](ssd/appendix.md) | Fifteen investigations into bandwidth, expert packing, routing and predictive reads, with measured results and replay limits |
+
+## Highlights
+
 **[397B from SSD](ssd/README.md)** · We reached **1.94 tok/s** across two short runs with approximate expert routing. With standard routing, direct scatter reads raised median generation speed **26.4%** while reading the same 2,072 MiB per token.
 
 **[Qwen4 speed and parity](qwen4-parity.md)** · Our fastest individual runs reached **386.83 tok/s prefill** and **30.75 tok/s decode**. In a separate 4K test, the optimized standard model reached **245.22 prefill and 19.33 decode** with 128/128 generated token IDs and all 2,560 reported top-20 entries matching the control.

@@ -1,5 +1,7 @@
 # Nearly 2 tokens per second on a laptop streaming a 397B model from SSD
 
+[Research appendix · SSD bandwidth, routing and read-ahead](appendix.md) · [Lab index](../README.md)
+
 **We measured 1.932 and 1.947 tokens per second in two short runs using approximate expert routing.** The laptop had room for only a fraction of the weights. Even with a 14.5 GiB expert cache, the engine fetched 804 MiB from SSD for every generated token.
 
 We ran Ornith 1.5 397B IQ4_XS on a laptop with an RTX 3050 Laptop GPU (4 GiB) and roughly 29 GiB of usable RAM. The six GGUF mappings totaled about 197.7 GiB. Our experimental builds used BigMoeOnEdge 0.23.0. The runner cached selected mixture-of-experts weights in RAM and explicitly fetched missing experts from SSD. The measurements cover those reads, separate from operating-system swap and prompt caching.

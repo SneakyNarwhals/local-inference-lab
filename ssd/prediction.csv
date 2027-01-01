@@ -1,0 +1,5 @@
+trace,method,cold_reads,staged,ready_by_deadline,groups_needing_reads,groups_ready,guesses,useful
+tides,oracle,4583,4439,4116,2156,2060,,
+sky,oracle,5306,5213,4974,2439,2354,,
+tides,stale_gate,4583,,,,,7308,2172
+tides_second_half,selected_layers,1722,,,,,768,366
