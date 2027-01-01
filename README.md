@@ -1,6 +1,12 @@
 # SneakyNarwhals · Local inference lab
 
-Four experiments on a laptop with a Ryzen 5 6600H and an NVIDIA RTX 3050 Laptop GPU with 4 GiB of VRAM. We measured prompt processing (prefill) and generation (decode) separately. All rates are tokens per second.
+**How far can we push local AI on hardware people already own?**
+
+SneakyNarwhals documents inference engine optimizations, benchmarks, tradeoffs and failures on consumer hardware. These five studies used a laptop with a Ryzen 5 6600H, about 29 GiB of usable RAM and an NVIDIA RTX 3050 Laptop GPU with 4 GiB of VRAM.
+
+**[397B from SSD](ssd/README.md)** · We reached **1.94 tok/s** across two short runs with approximate expert routing. With standard routing, direct scatter reads raised median generation speed **26.4%** while reading the same 2,072 MiB per token.
+
+**[Qwen4 speed and parity](qwen4-parity.md)** · Our fastest individual runs reached **386.83 tok/s prefill** and **30.75 tok/s decode**. In a separate 4K test, the optimized standard model reached **245.22 prefill and 19.33 decode** with 128/128 generated token IDs and all 2,560 reported top-20 entries matching the control.
 
 ## Best recorded speeds
 
@@ -23,6 +29,7 @@ These single runs used different builds, prompts and settings. The Qwen4 peaks u
 | [02 · Qwen4 hybrid inference](02-qwen4.md) | Pinned staging with a larger draft microbatch, then a separate KV threshold test | 64K prefill +9.3% and 32K decode +9.03% in separate comparisons |
 | [03 · Speculative decoding](03-mtp.md) | Increased the draft horizon from one to two at 16K | Sampled decode fell 16.1% despite more accepted tokens |
 | [04 · llama.cpp and Strata](04-engines.md) | Compared fresh and warmed processes | The 512-token prefill ranking reversed |
+| [05 · Streaming 397B from SSD](ssd/README.md) | Replaced intermediate copies with direct scatter reads | With substitution fixed at 0.15, median decode rose 30.3% to 1.94 tok/s |
 
 ## Check the numbers
 
@@ -34,7 +41,7 @@ Run `node check.mjs` with Node.js 22 or newer. No packages, GPU or model downloa
 - [Engine trials](data/engines.csv) use `l` for llama.cpp and `s` for Strata. The `trial` rows use fresh processes. Match counts compare against llama.cpp at the same length and repeat.
 - [Prefill screen](prefill.csv) contains rounded results from a separate Qwen4 optimization study.
 
-The three trial files contain 56 run records in addition to the four peak measurements. Supplementary traces, memory figures, follow-up comparisons and parity checks are described in the articles. Rates are arithmetic means where repeated. Exact output agreement applies to the measured prompts only.
+The first four studies include 56 run records and four peak measurements. The [SSD study](ssd/ssd.csv) adds 18 runs. The [Qwen4 parity table](data/qwen4-parity.csv) includes the 32K runs already in the paired trials. We report arithmetic means for repeated trials in studies 1–4 and medians for study 5. Exact output agreement applies to the measured prompts only.
 
 The archive contains measurements and methods. It omits raw prompts, responses, model weights, build patches and private configuration. The arithmetic can be checked independently. Recreating the original workloads exactly requires additional materials.
 

@@ -78,4 +78,23 @@ for (const [state, l, s] of [['trial', '40.9', '122.9'], ['warm', '174.2', '124.
 }
 const differences = engines.filter(r => r.engine === 's' && +r.positions_matching_llama !== 128)
 assert.deepEqual(differences.map(r => [r.state,r.input,r.repeat,r.positions_matching_llama]), [['warm','1024','2','126']])
-console.log('All four studies passed arithmetic and link checks.')
+const parity = load('data/qwen4-parity.csv', 8)
+const appendix = read('qwen4-parity.md')
+for (const r of parity) {
+  if (r.profile === 'previous') {
+    assert.equal(r.first_id_difference, '11')
+    assert.ok(+r.matching_ids < +r.output)
+    continue
+  }
+  assert.equal(r.matching_ids, r.output)
+  assert.equal(+r.matching_top20_rows * 20, 2560)
+  assert.equal(r.first_id_difference, 'none')
+  if (r.profile === 'live' || r.profile === 'control') {
+    for (const k of ['prefill', 'decode']) assert.ok(appendix.includes(Number(r[k]).toFixed(2)))
+  }
+}
+for (const [prefix, page] of [['', appendix], ['ssd/', read('ssd/README.md')]]) {
+  for (const [, path] of page.matchAll(/\]\(([^)]+)\)/g)) read(prefix + path)
+}
+await import('./ssd/check.mjs')
+console.log('All five studies passed arithmetic and link checks.')

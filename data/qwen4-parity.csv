@@ -1,0 +1,9 @@
+variant,input,profile,prefill,decode,output,matching_ids,matching_top20_rows,first_id_difference
+standard,4096,control,222.581,14.274,128,128,128,none
+standard,4096,previous,180.792,19.001,128,12,0,11
+standard,4096,staged,245.367,19.262,128,128,128,none
+standard,4096,live,245.216,19.329,128,128,128,none
+abliterated,32768,control-a,296.817,15.634,128,128,128,none
+abliterated,32768,candidate-a,297.467,16.996,128,128,128,none
+abliterated,32768,candidate-b,297.803,17.128,128,128,128,none
+abliterated,32768,control-b,298.058,15.663,128,128,128,none
