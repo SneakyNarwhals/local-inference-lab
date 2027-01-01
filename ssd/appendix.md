@@ -1,5 +1,7 @@
 # Appendix · What limited SSD-backed 397B inference?
 
+> **Work in progress.** Our SSD-backed runtimes still spend a substantial part of each token waiting for expert weights. Even our fastest run spent 107 of 378 ms per token waiting on storage. Predictive loading and cache reuse across prompts remain open research questions.
+
 The storage benchmark reached **4.88 GB/s**. A replay of packed expert reads reached **4.70 GB/s**. The fastest live generation run averaged **1.13 GB/s of expert data** across the whole decode. Each number measures a different part of the workload.
 
 [Main experiment](README.md) · [18 live run records](ssd.csv) · [Eight bandwidth trials](bandwidth.csv)

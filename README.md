@@ -37,7 +37,7 @@ No GPU, model weights or additional packages are required for those checks. To r
 | [Qwen4 35B A3B profile](profiles/qwen4.json) | 131,072 context, CPU experts, 16 GPU layers, Q8 KV and one-token MTP |
 | [Glimmer 30B profile](profiles/glimmer.json) | 262,144 context, four GPU target layers, mixed KV precision and a DFlash2 draft |
 | [Preview and verify the profiles](profiles/README.md) | Exact server flags, environment overrides, library ordering and a Python launcher. Both profiles require custom binaries, which are excluded. |
-| [SSD paging appendix](ssd/appendix.md) | Fifteen investigations into bandwidth, expert packing, routing and predictive reads, with measured results and replay limits |
+| [SSD paging appendix](ssd/appendix.md) | **Work in progress.** Our SSD-backed runtimes still have substantial I/O overhead. Fifteen investigations cover bandwidth, expert packing, routing and predictive reads. |
 
 ## Highlights
 
